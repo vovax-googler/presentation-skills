@@ -1,0 +1,110 @@
+</main>
+
+<footer class="nav">
+  <button class="btn" id="backBtn" type="button">{{UI_BACK}}</button>
+  <div class="nav-mid"><span id="counter"><b>01</b> / 06</span><button class="ghost-btn" id="replayBtn" type="button" title="Replay this slide's animation (R)" style="margin-inline-start:14px">&#8635; {{UI_REPLAY}}</button></div>
+  <button class="btn primary" id="nextBtn" type="button">{{UI_NEXT}}</button>
+</footer>
+
+<div class="notes-panel" id="notesPanel"><div class="nh">{{UI_SPEAKER_NOTES}}</div><div id="notesBody"></div></div>
+
+</div>
+
+<div class="blackout" id="blackout"></div>
+
+<script>
+  const $ = s => document.querySelector(s);
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const total = steps.length;
+  const deck = $('#deck');
+  let current = -1;
+
+  // NOTES: exactly one entry per slide, in slide order
+  const NOTES = /*NOTES*/;
+  if (NOTES.length !== total) console.warn('NOTES.length', NOTES.length, '!== slides', total);
+
+  // chrome
+  const pad = n => String(n).padStart(2, '0');
+  const dotsEl = $('#dots');
+  steps.forEach((s, n) => {
+    const b = document.createElement('button');
+    b.className = 'dot'; b.type = 'button'; b.title = s.dataset.title;
+    b.innerHTML = '<span class="n">' + (n + 1) + '</span><span class="t">' + s.dataset.title + '</span>';
+    b.addEventListener('click', () => go(n));
+    dotsEl.appendChild(b);
+  });
+  const dots = Array.from(dotsEl.children);
+
+  function fit() {
+    const sc = Math.min(innerWidth / 1600, innerHeight / 900);
+    deck.style.transform = 'translate(-50%, -50%) scale(' + sc + ')';
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === current) return;
+    const dir = n >= current ? 'in-fwd' : 'in-back';
+    steps.forEach((s, k) => {
+      s.classList.remove('active', 'in-fwd', 'in-back');
+      if (s.hasAttribute('data-reveal-stages')) s.dataset.stage = '0';
+      if (k === n) { void s.offsetWidth; s.classList.add('active', dir); if (window.__animEnter) window.__animEnter(s); }
+    });
+    current = n;
+    dots.forEach((d, k) => { d.classList.toggle('active', k === n); d.classList.toggle('done', k < n); });
+    $('#chapterName').textContent = steps[n].dataset.chapter;
+    $('#counter').innerHTML = '<b>' + pad(n + 1) + '</b> / ' + pad(total);
+    $('#progressFill').style.width = ((n + 1) / total * 100) + '%';
+    $('#backBtn').disabled = n === 0;
+    $('#nextBtn').disabled = n === total - 1;
+    $('#notesBody').innerHTML = NOTES[n] || '';
+  }
+
+  // staged reveals: next/back consume stages before changing slide
+  function nextStep() {
+    const cur = steps[current];
+    const max = parseInt(cur.dataset.revealStages || '0', 10);
+    const st = parseInt(cur.dataset.stage || '0', 10);
+    if (st < max) { cur.dataset.stage = String(st + 1); return; }
+    go(current + 1);
+  }
+  function prevStep() {
+    const cur = steps[current];
+    const st = parseInt(cur.dataset.stage || '0', 10);
+    if (st > 0) { cur.dataset.stage = String(st - 1); return; }
+    go(current - 1);
+  }
+  addEventListener('beforeprint', () => steps.forEach(s => { if (s.dataset.revealStages) s.dataset.stage = s.dataset.revealStages; }));
+
+  const toggleNotes = () => { const on = $('#notesPanel').classList.toggle('open'); $('#notesBtn').setAttribute('aria-pressed', on); };
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
+  const blackout = $('#blackout');
+  const toggleBlank = () => blackout.classList.toggle('on');
+
+  $('#backBtn').addEventListener('click', prevStep);
+  $('#nextBtn').addEventListener('click', nextStep);
+  $('#notesBtn').addEventListener('click', toggleNotes);
+  $('#fsBtn').addEventListener('click', toggleFs);
+  blackout.addEventListener('click', toggleBlank);
+
+  /*BATCH_JS*/
+
+  addEventListener('keydown', e => {
+    if (blackout.classList.contains('on')) { e.preventDefault(); blackout.classList.remove('on'); return; }
+    if (e.target.closest?.('input, textarea, [contenteditable]') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const isRtl = document.documentElement.dir === 'rtl';   // in right-to-left decks the arrow keys swap
+    if (e.key === ' ' || e.key === 'PageDown' || e.key === (isRtl ? 'ArrowLeft' : 'ArrowRight')) { e.preventDefault(); nextStep(); }
+    else if (e.key === 'PageUp' || e.key === (isRtl ? 'ArrowRight' : 'ArrowLeft')) { e.preventDefault(); prevStep(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(total - 1);
+    else if (e.key === 'F5') { e.preventDefault(); toggleFs(); }
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === '.' || e.key === 'b' || e.key === 'B') toggleBlank();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'r' || e.key === 'R') { if (window.__animReplay) window.__animReplay(); }
+  });
+  addEventListener('resize', fit);
+  fit();
+  go(0);
+</script>
+</body>
+</html>

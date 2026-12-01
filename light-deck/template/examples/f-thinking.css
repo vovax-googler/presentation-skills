@@ -1,0 +1,28 @@
+  /* ===== f-thinking: sC7, sC7ex ===== */
+  #sC7 .tstack { display: flex; flex-direction: column; gap: 18px; align-items: center; width: 100%; }
+  #sC7 .thinkoff { width: 100%; background: var(--accent-wash-2); border: 1px solid color-mix(in srgb, var(--series-2) 45%, transparent); border-left: 4px solid var(--series-2); border-radius: 14px; padding: 16px 22px; }
+  #sC7 .thinkoff .tk { display: block; font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--series-2-ink); margin-bottom: 6px; }
+  #sC7 .thinkoff .tkb { font-size: 18px; line-height: 1.45; color: var(--text-secondary); }
+  #sC7 .thinkoff .tkb b { color: var(--text-primary); }
+  #sC7 svg.mlviz { width: 100%; max-width: 740px; margin: 0 auto; }
+  #sC7 .lvl { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  #sC7 .lvl.n { fill: var(--text-secondary); }
+  #sC7 .lvl.d { fill: var(--series-1-ink); }
+  #sC7 .bar-n { fill: var(--neutral-mark); }
+  #sC7 .bar-d { fill: var(--series-1); }
+  #sC7 .bsub { fill: var(--text-secondary); font-size: 13.5px; }
+  #sC7 .bcap { fill: var(--text-muted); font-family: var(--mono); font-size: 12.5px; }
+
+  #sC7ex svg.mlviz { height: 540px; width: auto; max-width: 100%; margin: 0 auto; }
+  #sC7ex .pl { fill: var(--text-muted); font-family: var(--mono); font-size: 13px; letter-spacing: .1em; }
+  #sC7ex .pq { fill: var(--text-secondary); font-size: 14.5px; }
+  #sC7ex .rbox-lo { fill: var(--accent-wash-2); stroke: var(--series-2); stroke-width: 1.5; }
+  #sC7ex .rbox-md { fill: var(--accent-wash); stroke: var(--series-1); stroke-width: 1.5; }
+  #sC7ex .rbox-hi { fill: var(--accent-wash); stroke: var(--series-1); stroke-width: 1.5; }
+  #sC7ex .rl { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
+  #sC7ex .rl.lo { fill: var(--series-2-ink); }
+  #sC7ex .rl.bl { fill: var(--series-1-ink); }
+  #sC7ex .ra { fill: var(--text-primary); font-size: 15px; font-weight: 600; }
+  #sC7ex .ra.lo { fill: var(--series-2-ink); font-size: 16.5px; }
+  #sC7ex .rn { fill: var(--text-muted); font-size: 13.5px; }
+  #sC7ex .rcap { fill: var(--text-muted); font-family: var(--mono); font-size: 13px; }

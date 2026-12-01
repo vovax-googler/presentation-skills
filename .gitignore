@@ -1,0 +1,4 @@
+# python-pptx installed by pptx-export/run.sh
+.deps/
+__pycache__/
+*.pyc

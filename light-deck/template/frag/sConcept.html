@@ -1,0 +1,44 @@
+  <!-- Concept slide: visual card (diagram) + explain card (eyebrow, h2, 2-3 short bullets, takeaway).
+       data-title is the one/two word name shown on the active slide pill. -->
+  <section class="step" id="sConcept" data-chapter="Concept 1" data-title="Example">
+    <div class="card visual">
+      <div class="vhead"><div class="vtitle">Mechanism · what the diagram shows</div></div>
+      <div class="body">
+        <svg class="mlviz" dir="ltr" viewBox="0 0 600 340" role="img" aria-label="Describe the picture: two groups of points separated by a dashed boundary, with one sample record called out for each group">
+          <line class="ax" x1="46" y1="18" x2="46" y2="308" />
+          <line class="ax" x1="46" y1="308" x2="576" y2="308" />
+          <text class="axl" x="311" y="330" text-anchor="middle">feature one</text>
+          <text class="axl" x="20" y="163" text-anchor="middle" transform="rotate(-90 20 163)">feature two</text>
+          <line class="boundary" x1="60" y1="300" x2="560" y2="60" />
+          <g class="p1">
+            <circle cx="100" cy="90" r="7" /><circle cx="160" cy="70" r="7" /><circle cx="130" cy="130" r="7" />
+            <circle cx="220" cy="95" r="7" /><circle cx="90" cy="150" r="7" />
+          </g>
+          <line class="ld1" x1="167" y1="63" x2="205" y2="38" />
+          <text class="si" x="211" y="30">SAMPLE INPUT</text>
+          <text class="c1" x="211" y="46">a concrete, real-looking record → Group A</text>
+          <g class="p2">
+            <circle cx="400" cy="280" r="7" /><circle cx="470" cy="240" r="7" /><circle cx="350" cy="300" r="7" />
+            <circle cx="500" cy="200" r="7" /><circle cx="520" cy="150" r="7" />
+          </g>
+          <line class="ld2" x1="520" y1="150" x2="548" y2="138" />
+          <text class="si" x="572" y="110" text-anchor="end">SAMPLE INPUT</text>
+          <text class="c2" x="572" y="128" text-anchor="end">another real-looking record → Group B</text>
+        </svg>
+        <div class="legend">
+          <span class="tag b">Group A</span>
+          <span class="tag o">Group B</span>
+        </div>
+      </div>
+    </div>
+    <aside class="card explain">
+      <div class="eyebrow">Concept 1 of N · Section name</div>
+      <h2>Concept name: <span class="b">the short idea</span></h2>
+      <ul>
+        <li>First point, one or two lines, with the <strong>key term</strong> bold</li>
+        <li>Second point</li>
+        <li>Third point (optional)</li>
+      </ul>
+      <div class="takeaway"><b>Rule of thumb</b>One sentence the room should remember.</div>
+    </aside>
+  </section>

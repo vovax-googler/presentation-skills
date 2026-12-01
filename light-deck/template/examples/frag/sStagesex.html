@@ -1,0 +1,32 @@
+  <!-- ============ 4. BASE vs ASSISTANT DEMO (sStagesex) ============ -->
+  <section class="step" id="sStagesex" data-chapter="Under the hood" data-title="Base vs. chat">
+    <div class="card visual">
+      <div class="vhead"><div class="vtitle">Worked example · click a prompt, compare responses</div></div>
+      <div class="body">
+        <div class="chips" id="pchips">
+          <button class="chip" data-demo="fragment" type="button" aria-pressed="true">"I can't believe he"</button>
+          <button class="chip" data-demo="haiku" type="button" aria-pressed="false">"Write a haiku about the ocean."</button>
+        </div>
+        <div class="dcprompt" id="promptLabel"></div>
+        <div class="demorow">
+          <div class="democard base">
+            <div class="dch">Base model</div>
+            <div class="dcb" id="baseOut"></div>
+          </div>
+          <div class="democard asst">
+            <div class="dch">Assistant</div>
+            <div class="dcb" id="asstOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="card explain">
+      <div class="eyebrow">Under the hood · Worked example</div>
+      <h2>Same prompt, <span class="o">base model</span> vs. <span class="b">assistant</span></h2>
+      <ul>
+        <li>The base model just <strong>predicts likely next text</strong></li>
+        <li>The assistant was post-trained to treat that same text as a <strong>request</strong> and respond to it</li>
+      </ul>
+      <div class="takeaway"><b>Rule of thumb</b>Same pretrained model, same prompt — post-training is what makes the difference.</div>
+    </aside>
+  </section>

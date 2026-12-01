@@ -1,0 +1,37 @@
+  <!-- ============ CONCEPT 7 (sC7) — 1 reveal stage ============ -->
+  <section class="step" id="sC7" data-reveal-stages="1" data-stage="0" data-chapter="Concept 7 · LLM" data-title="Thinking">
+    <div class="card visual">
+      <div class="vhead"><div class="vtitle">Mechanism · a reasoning-effort setting</div></div>
+      <div class="body">
+        <div class="tstack">
+          <div class="thinkoff rv1"><span class="tk">Can it be turned off?</span><span class="tkb">Often not: on many reasoning models <b>LOW</b> is the floor, not zero, so some reasoning still runs. Check what your model documents.</span></div>
+          <svg class="mlviz" dir="ltr" viewBox="0 0 600 340" role="img" aria-label="Three bars of increasing height for effort LOW, MEDIUM (default, highlighted in blue), and HIGH, illustrating that higher levels trade more latency and cost for deeper reasoning; bar heights are illustrative">
+            <text class="lvl n" x="115" y="34" text-anchor="middle">LOW</text>
+            <text class="lvl d" x="300" y="34" text-anchor="middle">MEDIUM (default)</text>
+            <text class="lvl n" x="485" y="34" text-anchor="middle">HIGH</text>
+
+            <line class="ax" x1="40" y1="290" x2="560" y2="290" />
+
+            <rect class="bar-n" x="85" y="230" width="60" height="60" rx="6" />
+            <rect class="bar-d" x="270" y="150" width="60" height="140" rx="6" />
+            <rect class="bar-n" x="455" y="70" width="60" height="220" rx="6" />
+
+            <text class="bsub" x="115" y="312" text-anchor="middle">fast, shallow</text>
+            <text class="bsub" x="300" y="312" text-anchor="middle">balanced</text>
+            <text class="bsub" x="485" y="312" text-anchor="middle">slow, deep reasoning</text>
+
+            <text class="bcap" x="300" y="334" text-anchor="middle">more reasoning → higher latency &amp; cost (illustrative)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <aside class="card explain">
+      <div class="eyebrow llm">Concept 7 of 8 · LLM Foundations</div>
+      <h2>An effort setting controls <span class="o">how long it thinks</span></h2>
+      <ul>
+        <li>Many reasoning models expose an <strong>effort level</strong>: LOW, MEDIUM or HIGH</li>
+        <li>It sets how much the model reasons before answering, <strong>not how random</strong> the output is</li>
+      </ul>
+      <div class="takeaway"><b>Rule of thumb</b>LOW for fast, simple lookups; HIGH when a task needs multi-step reasoning; MEDIUM — the default — covers most everyday requests.</div>
+    </aside>
+  </section>

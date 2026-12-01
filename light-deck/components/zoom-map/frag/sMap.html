@@ -1,0 +1,45 @@
+  <!-- ============ ZOOM MAP · overview (sMap) · holds the one canvas (<template id="zmTpl">) every zoom slide films ============
+       Canvas is 1500 x 700 px. Each part is a .zm-n box with data-node="<name>", positioned with left/top.
+       Inside a box: .zh (title), .zs (one line), .zo (chips shown on the overview), .zd (details shown once the camera arrives). -->
+  <section class="step solo zoom" id="sMap" data-chapter="The system" data-title="The map">
+    <div class="card zm-card">
+      <div class="zm-host" data-focus="all"></div>
+    </div>
+    <template id="zmTpl">
+      <div class="zm-canvas">
+        <div class="zm-title"><b>The agentic SDLC, end to end</b></div>
+        <div class="zm-n" data-node="plan" style="left:160px;top:180px">
+          <div class="zh"><b>Plan</b></div>
+          <div class="zs">you + your local agent</div>
+          <div class="zo"><span>spec.md</span><span>skills</span></div>
+          <div class="zd">
+            <p>Turn the idea into a <b>precise task</b> with acceptance criteria</p>
+            <p><b>spec.md</b> is the contract; skills hold the rules</p>
+            <div class="zk">The one step that needs a human.</div>
+          </div>
+        </div>
+        <div class="zm-a" style="left:440px;top:280px">→</div>
+        <div class="zm-n b" data-node="build" style="left:620px;top:180px">
+          <div class="zh"><b>Build</b></div>
+          <div class="zs">agents in the cloud</div>
+          <div class="zo"><span>cloud workers</span><span>budget</span></div>
+          <div class="zd">
+            <p>Coding agents run as <b>cloud workers</b>: hours of work, no laptop</p>
+            <p>Hard limits per task: <b>budget and attempts</b></p>
+            <div class="zk">The human plans; the agents build.</div>
+          </div>
+        </div>
+        <div class="zm-a" style="left:900px;top:280px">→</div>
+        <div class="zm-n o" data-node="ship" style="left:1080px;top:180px">
+          <div class="zh"><b>Ship</b></div>
+          <div class="zs">CI gates</div>
+          <div class="zo"><span>review</span><span>tests</span><span>scan</span></div>
+          <div class="zd">
+            <p><b>Review, tests and image scan</b> decide, not a person</p>
+            <p>Auto-merge only on <b>evidence</b></p>
+            <div class="zk">Agents propose. The pipeline decides.</div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>

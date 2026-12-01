@@ -1,0 +1,56 @@
+  <!-- ============ 3. TWO STAGES (sStages) — 2 reveal stages ============ -->
+  <section class="step" id="sStages" data-reveal-stages="2" data-stage="0" data-chapter="Under the hood" data-title="Two stages">
+    <div class="card visual">
+      <div class="vhead"><div class="vtitle">How a model is built</div></div>
+      <div class="body">
+        <div class="pipe">
+          <div class="pnode">
+            <div class="pt">The internet</div>
+            <div class="ps">trillions of words of raw text</div>
+          </div>
+          <div class="pstep s1">
+            <div class="pstage">Pretraining</div>
+            <div class="pbig">→</div>
+            <div class="psub">months · 1000s of GPUs</div>
+          </div>
+          <div class="pnode base">
+            <div class="pt">Base model</div>
+            <div class="ps">an "internet document simulator" — knowledge as a vague recollection in the weights</div>
+          </div>
+          <div class="pstep s2 rv1">
+            <div class="pstage">Post-training</div>
+            <div class="pbig">→</div>
+            <div class="psub">SFT + RLHF</div>
+          </div>
+          <div class="pnode asst rv1">
+            <div class="pt">Assistant</div>
+            <div class="ps">follows instructions · can refuse · learns to reason</div>
+          </div>
+        </div>
+        <div class="defs">
+          <div class="define">
+            <span class="dw">"Weights"?</span>
+            <span class="dd">The <b>billions of numbers</b> inside the model — tiny dials, slowly tuned during training. What it "knows" lives in them (also called <b>"parameters"</b>). No database — just numbers.</span>
+          </div>
+          <div class="define rv1">
+            <span class="dw">"SFT"?</span>
+            <span class="dd"><b>Supervised fine-tuning</b> — humans write examples of great answers; the model learns by imitating them.</span>
+          </div>
+          <div class="define rv1">
+            <span class="dw">"RLHF"?</span>
+            <span class="dd"><b>Reinforcement learning from human feedback</b> — humans rate the model's answers; it learns to give the kind people rate highest.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="card explain">
+      <div class="eyebrow">Under the hood · how it's built</div>
+      <h2>A model is built in <span class="b">two stages</span></h2>
+      <ul>
+        <li>Before SFT and RLHF make sense as separate ideas, see how they fit: <strong>pretrained</strong> on the internet, then <strong>post-trained</strong> into an assistant</li>
+        <li class="rv2">Pretraining packs facts into the weights as a <strong>vague recollection</strong> — rarely exact, not a lookup table</li>
+        <li class="rv2">Post-training shapes <strong>how it acts</strong> on conversations and feedback</li>
+      </ul>
+      <div class="takeaway rv2"><b>Key idea</b>Pretraining → knowledge. Post-training → behavior.</div>
+    </aside>
+  </section>

@@ -1,0 +1,67 @@
+  /* ===== zoom map component · one 1500x700 canvas, a camera per slide ===== */
+  .step.zoom .zm-card { position: relative; padding: 0; overflow: hidden; height: 100%; }
+  .step.zoom .zm-host { position: absolute; inset: 0; overflow: hidden; }
+  .step.zoom .zm-canvas { position: absolute; left: 0; top: 0; width: 1500px; height: 700px; transform-origin: 0 0; }
+
+  .step.zoom .zm-title { position: absolute; inset-inline-start: 20px; top: 22px; display: flex; align-items: baseline; gap: 16px; }
+  .step.zoom .zm-title b { font-size: 30px; letter-spacing: -0.01em; color: var(--text-primary); }
+  .step.zoom .zm-title span { font-size: 16px; color: var(--text-muted); }
+
+  .step.zoom .zm-n { position: absolute; width: 260px; height: 230px; display: flex; flex-direction: column; padding: 12px 12px 10px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); transition: opacity .5s; }
+  .step.zoom .zm-n.b { background: var(--accent-wash); border-color: color-mix(in srgb, var(--series-1) 45%, transparent); }
+  .step.zoom .zm-n.o { background: var(--accent-wash-2); border-color: color-mix(in srgb, var(--series-2) 45%, transparent); }
+  .step.zoom .zm-n.ly { width: 470px; height: 240px; border-inline-start: 5px solid var(--series-1); }
+  .step.zoom .zm-n.ly.o { border-inline-start-color: var(--series-2); }
+  .step.zoom .zh { display: flex; align-items: center; gap: 8px; }
+  .step.zoom .zh b { font-size: 21px; line-height: 1.15; color: var(--text-primary); }
+  .step.zoom .zm-n.b .zh b { color: var(--series-1-ink); }
+  .step.zoom .zm-n.o .zh b { color: var(--series-2-ink); }
+  .step.zoom .zh i, .step.zoom .zd i { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; }
+  .step.zoom .zh i { margin-inline-start: auto; }
+  .step.zoom i.lv { background: var(--series-1); color: var(--surface-1); }
+  .step.zoom i.nx { background: var(--surface-1); color: var(--series-2-ink); border: 1px dashed var(--series-2); }
+  .step.zoom .zs { margin-top: 3px; font-size: 13px; color: var(--text-secondary); }
+
+  .step.zoom .zo { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; transition: opacity .4s; }
+  .step.zoom .zo span { font-size: 13px; padding: 4px 9px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--border); color: var(--text-primary); }
+
+  .step.zoom .zd { position: absolute; left: 12px; right: 12px; top: 62px; bottom: 9px; display: flex; flex-direction: column; gap: 4px; font-size: 8.4px; line-height: 1.32; color: var(--text-secondary); opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .step.zoom .zm-n.ly .zd { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min-content; column-gap: 14px; row-gap: 3px; top: 60px; font-size: 8px; }
+  .step.zoom .zd p { margin: 0; padding-inline-start: 8px; position: relative; }
+  .step.zoom .zd p::before { content: ""; position: absolute; inset-inline-start: 0; top: .5em; width: 3.5px; height: 3.5px; border-radius: 1px; background: var(--series-1); }
+  .step.zoom .zd b { color: var(--text-primary); }
+  .step.zoom .zd code { font-family: var(--mono); font-size: .95em; color: var(--series-1-ink); }
+  .step.zoom .zd i { font-size: 6px; padding: 1px 4px; vertical-align: 1px; }
+  .step.zoom .zk { margin-top: auto; padding: 4px 6px; border-radius: 5px; background: var(--surface-1); border-inline-start: 2px solid var(--series-1); font-size: 8.6px; font-weight: 800; color: var(--text-primary); }
+  .step.zoom .zm-n.o .zk { border-inline-start-color: var(--series-2); }
+  .step.zoom .zm-n.ly .zk { grid-column: 1 / -1; margin-top: 2px; }
+
+  .step.zoom .zm-a { position: absolute; width: 40px; text-align: center; font-size: 26px; color: var(--text-muted); }
+  .step.zoom .zm-loop { position: absolute; border: 2px dashed var(--series-2); }
+  .step.zoom .zm-loop span { position: absolute; left: 50%; transform: translateX(-50%); padding: 0 12px; background: var(--surface-1); white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--series-2-ink); }
+  .step.zoom .zm-loop.top { left: 150px; width: 1200px; top: 92px; height: 26px; border-bottom: none; border-radius: 14px 14px 0 0; }
+  .step.zoom .zm-loop.top span { top: -11px; }
+  .step.zoom .zm-loop.top::after { content: "▼"; position: absolute; left: -8px; bottom: -14px; font-size: 13px; color: var(--series-2); }
+  .step.zoom .zm-loop.fix { left: 450px; width: 600px; top: 360px; height: 26px; border-top: none; border-radius: 0 0 14px 14px; }
+  .step.zoom .zm-loop.fix span { bottom: -11px; }
+  .step.zoom .zm-loop.fix::after { content: "▲"; position: absolute; left: -8px; top: -12px; font-size: 13px; color: var(--series-2); }
+  .step.zoom .zm-lbl { position: absolute; left: 20px; top: 408px; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* focus: dim the rest, swap overview chips for the details once the camera arrives */
+  .step.zoom .zm-host.focused .zm-n { opacity: .3; }
+  .step.zoom .zm-host.focused .zm-n.is-focus { opacity: 1; }
+  .step.zoom .zm-host.focused .zm-loop, .step.zoom .zm-host.focused .zm-a, .step.zoom .zm-host.focused .zm-title, .step.zoom .zm-host.focused .zm-lbl { opacity: .3; }
+  .step.zoom .zm-host.arrived .zm-n.is-focus .zo { opacity: 0; }
+  .step.zoom .zm-host.arrived .zm-n.is-focus .zd { opacity: 1; }
+
+  /* step chip + mini-map overlays (not transformed) */
+  .step.zoom .zm-chip { position: absolute; inset-inline-start: 18px; top: 16px; z-index: 2; display: flex; gap: 10px; align-items: center; padding: 7px 14px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 16px; font-weight: 700; color: var(--text-primary); }
+  .step.zoom .zm-chip b { color: var(--series-1-ink); font-variant-numeric: tabular-nums; }
+  .step.zoom .zm-mini { position: absolute; right: 16px; bottom: 14px; z-index: 2; width: 210px; height: 98px; border-radius: 10px; overflow: hidden; background: var(--surface-1); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .step.zoom .zm-mini .zm-canvas { transform-origin: 0 0; }
+  .step.zoom .zm-mini .zm-n { opacity: .45; }
+  .step.zoom .zm-mini .zm-n.is-focus { opacity: 1; outline: 16px solid var(--series-2); outline-offset: 4px; }
+  .step.zoom .zm-mini .zd { display: none; }
+
+  /* step chip ("1/5 Plan") hidden by default; remove this line to show it */
+  .step.zoom .zm-chip { display: none; }

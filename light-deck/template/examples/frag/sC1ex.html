@@ -1,0 +1,59 @@
+  <!-- ============ 6. SPAM / NOT SPAM (sC1ex) ============ -->
+  <section class="step" id="sC1ex" data-chapter="Concept 1 · ML" data-title="Spam">
+    <div class="card visual">
+      <div class="vhead">
+        <div class="vtitle">Worked example · same idea, a named use case</div>
+        <a class="ghost-btn" href="foundations-playground-light.html#demoSupervised" target="_blank" rel="noopener">▶ Try it live — Demo 1</a>
+      </div>
+      <div class="body">
+        <svg class="mlviz" dir="ltr" viewBox="0 0 600 340" role="img" aria-label="Scatter plot of emails by exclamation-mark count and link count, split by a decision boundary into spam and not-spam, with a sample labeled training email called out for each class, and a new email classified as spam">
+          <line class="ax" x1="46" y1="18" x2="46" y2="308" />
+          <line class="ax" x1="46" y1="308" x2="576" y2="308" />
+          <text class="axl" x="311" y="330" text-anchor="middle">link count</text>
+          <text class="axl" x="20" y="163" text-anchor="middle" transform="rotate(-90 20 163)">! count</text>
+
+          <line class="boundary" x1="60" y1="80" x2="500" y2="300" />
+
+          <g class="p1">
+            <circle cx="100" cy="260" r="7" /><circle cx="140" cy="280" r="7" /><circle cx="90" cy="220" r="7" />
+            <circle cx="170" cy="240" r="7" /><circle cx="120" cy="290" r="7" /><circle cx="200" cy="270" r="7" />
+          </g>
+          <g class="p2">
+            <circle cx="380" cy="90" r="7" /><circle cx="440" cy="120" r="7" /><circle cx="410" cy="60" r="7" />
+            <circle cx="470" cy="150" r="7" /><circle cx="350" cy="130" r="7" /><circle cx="500" cy="100" r="7" />
+          </g>
+
+          <line class="ld2" x1="417" y1="55" x2="440" y2="32" />
+          <text class="si" x="446" y="24">SAMPLE INPUT</text>
+          <text class="c2" x="446" y="40">"You won! Click here!!!"</text>
+          <text class="cn" x="446" y="55">(3 !, 2 links) → Spam</text>
+
+          <line class="ld1" x1="90" y1="220" x2="140" y2="195" />
+          <text class="si" x="146" y="190">SAMPLE INPUT</text>
+          <text class="c1" x="146" y="206">"See you at 3pm"</text>
+          <text class="cn" x="146" y="221">(0 !, 0 links) → Not spam</text>
+
+          <circle class="newring" cx="300" cy="150" r="10" />
+          <line class="ldk" x1="308" y1="150" x2="364" y2="186" />
+          <text class="ck" x="372" y="182">"URGENT!! Claim your</text>
+          <text class="ck" x="372" y="198">prize — click here"</text>
+          <text class="cn" x="372" y="216">predicted: Spam</text>
+        </svg>
+        <div class="legend">
+          <span class="tag b">Not spam</span>
+          <span class="tag o">Spam</span>
+          <span class="tag k">New email</span>
+        </div>
+      </div>
+    </div>
+    <aside class="card explain">
+      <div class="eyebrow">Concept 1 of 8 · Worked example</div>
+      <h2><span class="o">Spam</span> or <span class="b">not spam</span></h2>
+      <ul>
+        <li>A spam filter learns the same way: enough emails <strong>hand-labeled</strong> spam or not</li>
+        <li>It picks up patterns like exclamation marks and suspicious links</li>
+        <li>Then it classifies mail it's never seen</li>
+      </ul>
+      <div class="takeaway"><b>Rule of thumb</b>The same input → label pattern trains a churn model, a support-ticket router, or a spam filter — only the labels change.</div>
+    </aside>
+  </section>

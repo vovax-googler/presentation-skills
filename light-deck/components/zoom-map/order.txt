@@ -1,0 +1,4 @@
+sMap
+sMapPlan
+sMapBuild
+sMapShip

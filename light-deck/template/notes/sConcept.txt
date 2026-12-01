@@ -1,0 +1,1 @@
+Walk the diagram first, then the bullets. Point at both SAMPLE INPUT callouts: each is one concrete record with its label. Data points and example text are illustrative, not real data.

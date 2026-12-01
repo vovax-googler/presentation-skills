@@ -1,0 +1,1 @@
+[0:45] The whole map first: name each part left to right. Every Next press zooms into one part.
